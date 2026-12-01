@@ -17,7 +17,11 @@ export const useScanImage = () => {
             const formData = new FormData();
             formData.append('image', file);
 
-            const response = await axiosClient.post('/scans', formData, {
+            const token = localStorage.getItem('token');
+            const isAuthenticated = Boolean(token && token !== 'undefined' && token !== 'null');
+            const endpoint = isAuthenticated ? '/scans' : '/scans/public';
+
+            const response = await axiosClient.post(endpoint, formData, {
                 headers: {
                     'Content-Type': 'multipart/form-data',
                 },
