@@ -139,7 +139,7 @@ export const useIsAuthenticated = () => {
 export const useRegister = () => {
     return useMutation({
         mutationFn: async ({ full_name, email, password }) => {
-            const { data: apiResponse } = await axiosClient.post('/auth/v2/register', {
+            const { data: apiResponse } = await axiosClient.post('/auth/register', {
                 full_name,
                 email,
                 password,
