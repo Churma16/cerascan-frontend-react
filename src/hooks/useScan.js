@@ -25,28 +25,16 @@ export const useScanImage = () => {
                     'Content-Type': 'multipart/form-data',
                 },
             });
-            // Melakukan refresh data history segera setelah scan berhasil
-            await queryClient.invalidateQueries({ queryKey: ['scans'] });
             return response.data.data;
+        },
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['scans'] });
         },
         onError: (error) => {
             const errorMessage = error.response?.data?.message || error.message || 'Terjadi kesalahan saat memproses gambar';
             console.error('[Scan Error - Single]:', errorMessage);
         },
     });
-};
-
-/**
- * Fungsi internal untuk mengambil daftar riwayat pemindaian dari server.
- *
- * @async
- * @function fetchScans
- * @returns {Promise<Array>} Array berisi objek riwayat pemindaian.
- * @throws {Error} Jika pengambilan data gagal.
- */
-const fetchScans = async () => {
-    const response = await axiosClient.get('/scans/history');
-    return response.data.data;
 };
 
 
