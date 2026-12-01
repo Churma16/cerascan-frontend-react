@@ -84,6 +84,7 @@ export default function ScannerPage() {
             },
             onError: (error) => {
                 console.error('Error scanning:', error);
+                setIsProcessingAi(false);
                 setScanResult({
                     id: 'ERROR',
                     status: 'Error',

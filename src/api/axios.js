@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { getValidToken } from '@/utils/helper.js';
 
 /**
  * @constant {boolean} isProd - Menentukan apakah aplikasi berjalan di lingkungan produksi.
@@ -29,7 +30,7 @@ const axiosClient = axios.create({
  */
 axiosClient.interceptors.request.use(
     (config) => {
-        const token = localStorage.getItem('token');
+        const token = getValidToken();
         if (token) {
             config.headers.Authorization = `Bearer ${token}`;
         }

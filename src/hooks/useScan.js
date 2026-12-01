@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient, keepPreviousData } from '@tanstack/react-query';
 import axiosClient from '@/api/axios.js';
+import { getValidToken } from '@/utils/helper.js';
 
 /**
  * Hook mutasi untuk mengunggah dan memproses pemindaian gambar (AI Scanning).
@@ -17,36 +18,23 @@ export const useScanImage = () => {
             const formData = new FormData();
             formData.append('image', file);
 
-            const response = await axiosClient.post('/scans', formData, {
+            const endpoint = getValidToken() ? '/scans' : '/scans/public';
+
+            const response = await axiosClient.post(endpoint, formData, {
                 headers: {
                     'Content-Type': 'multipart/form-data',
                 },
             });
-            // Melakukan refresh data history segera setelah scan berhasil
-            await queryClient.invalidateQueries({ queryKey: ['scans'] });
             return response.data.data;
+        },
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['scans'] });
         },
         onError: (error) => {
             const errorMessage = error.response?.data?.message || error.message || 'Terjadi kesalahan saat memproses gambar';
             console.error('[Scan Error - Single]:', errorMessage);
-            console.log('Detail Error:', error);
-            // Melempar error agar bisa ditangkap oleh komponen UI (misal pakai toast)
-            throw new Error(errorMessage);
         },
     });
-};
-
-/**
- * Fungsi internal untuk mengambil daftar riwayat pemindaian dari server.
- *
- * @async
- * @function fetchScans
- * @returns {Promise<Array>} Array berisi objek riwayat pemindaian.
- * @throws {Error} Jika pengambilan data gagal.
- */
-const fetchScans = async () => {
-    const response = await axiosClient.get('/scans/history');
-    return response.data.data;
 };
 
 

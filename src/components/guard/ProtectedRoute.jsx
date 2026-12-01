@@ -1,4 +1,5 @@
 import { Navigate, Outlet } from 'react-router-dom';
+import { getValidToken } from '@/utils/helper.js';
 
 /**
  * Guard komponen untuk melindungi rute yang memerlukan autentikasi.
@@ -7,12 +8,8 @@ import { Navigate, Outlet } from 'react-router-dom';
  * @returns {React.ReactElement} Outlet jika terautentikasi, atau Navigate ke /login.
  */
 export default function ProtectedRoute() {
-    const token = localStorage.getItem('token');
-
-    const isAuthenticated = token && token !== 'undefined' && token !== 'null';
-
-    if (!isAuthenticated) {
-        if (token) localStorage.removeItem('token');
+    if (!getValidToken()) {
+        if (localStorage.getItem('token')) localStorage.removeItem('token');
 
         return <Navigate to="/login" replace />;
     }
