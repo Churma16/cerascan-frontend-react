@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient, keepPreviousData } from '@tanstack/react-query';
 import axiosClient from '@/api/axios.js';
+import { getValidToken } from '@/utils/helper.js';
 
 /**
  * Hook mutasi untuk mengunggah dan memproses pemindaian gambar (AI Scanning).
@@ -17,9 +18,7 @@ export const useScanImage = () => {
             const formData = new FormData();
             formData.append('image', file);
 
-            const token = localStorage.getItem('token');
-            const isAuthenticated = Boolean(token && token !== 'undefined' && token !== 'null');
-            const endpoint = isAuthenticated ? '/scans' : '/scans/public';
+            const endpoint = getValidToken() ? '/scans' : '/scans/public';
 
             const response = await axiosClient.post(endpoint, formData, {
                 headers: {
@@ -33,9 +32,6 @@ export const useScanImage = () => {
         onError: (error) => {
             const errorMessage = error.response?.data?.message || error.message || 'Terjadi kesalahan saat memproses gambar';
             console.error('[Scan Error - Single]:', errorMessage);
-            console.log('Detail Error:', error);
-            // Melempar error agar bisa ditangkap oleh komponen UI (misal pakai toast)
-            throw new Error(errorMessage);
         },
     });
 };

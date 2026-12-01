@@ -1,4 +1,18 @@
 /**
+ * Mengambil JWT token yang valid dari localStorage (mengabaikan nilai 'undefined' atau 'null').
+ *
+ * @function getValidToken
+ * @returns {string|null} Token JWT yang valid atau null jika tidak tersedia.
+ */
+export const getValidToken = () => {
+    const token = localStorage.getItem('token');
+    if (!token || token === 'undefined' || token === 'null') {
+        return null;
+    }
+    return token;
+};
+
+/**
  * Memotong string jika melebihi panjang maksimum yang ditentukan dan menambahkan elipsis (...).
  *
  * @function truncate

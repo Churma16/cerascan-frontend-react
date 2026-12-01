@@ -1,4 +1,5 @@
 import axiosClient from '@/api/axios.js';
+import { getValidToken } from '@/utils/helper.js';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
@@ -125,8 +126,7 @@ export const useLogout = () => {
  * @returns {boolean} True jika token ada dan valid, False jika tidak.
  */
 export const useIsAuthenticated = () => {
-    const token = localStorage.getItem('token');
-    return token && token !== 'undefined' && token !== 'null';
+    return Boolean(getValidToken());
 };
 
 /**
