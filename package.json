@@ -3,6 +3,10 @@
     "private": true,
     "version": "1.0.3",
     "type": "module",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Churma16/cerascan-frontend-react.git"
+    },
     "scripts": {
         "dev": "vite",
         "build": "vite build",
